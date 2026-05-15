@@ -1,0 +1,467 @@
+ARM GAS  /tmp/cchtyX3s.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"arm_bitreversal2.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c"
+  20              		.section	.text.arm_bitreversal_64,"ax",%progbits
+  21              		.align	1
+  22              		.global	arm_bitreversal_64
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	arm_bitreversal_64:
+  28              	.LVL0:
+  29              	.LFB121:
+   1:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** /* ----------------------------------------------------------------------
+   2:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * Project:      CMSIS DSP Library
+   3:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * Title:        arm_bitreversal2.c
+   4:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * Description:  Bitreversal functions
+   5:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  *
+   6:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * $Date:        23 April 2021
+   7:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * $Revision:    V1.9.0
+   8:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  *
+   9:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * Target Processor: Cortex-M and Cortex-A cores
+  10:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * -------------------------------------------------------------------- */
+  11:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** /*
+  12:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * Copyright (C) 2019 ARM Limited or its affiliates. All rights reserved.
+  13:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  *
+  14:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * SPDX-License-Identifier: Apache-2.0
+  15:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  *
+  16:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * Licensed under the Apache License, Version 2.0 (the License); you may
+  17:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * not use this file except in compliance with the License.
+  18:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * You may obtain a copy of the License at
+  19:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  *
+  20:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * www.apache.org/licenses/LICENSE-2.0
+  21:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  *
+  22:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * Unless required by applicable law or agreed to in writing, software
+  23:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * distributed under the License is distributed on an AS IS BASIS, WITHOUT
+  24:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  25:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * See the License for the specific language governing permissions and
+  26:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  * limitations under the License.
+  27:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****  */
+  28:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  29:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** #include "dsp/transform_functions.h"
+ARM GAS  /tmp/cchtyX3s.s 			page 2
+
+
+  30:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** #include "arm_common_tables.h"
+  31:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  32:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  33:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** /**
+  34:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @brief         In-place 64 bit reversal function.
+  35:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @param[in,out] pSrc        points to in-place buffer of unknown 64-bit data type
+  36:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @param[in]     bitRevLen   bit reversal table length
+  37:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @param[in]     pBitRevTab  points to bit reversal table
+  38:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @return        none
+  39:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** */
+  40:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  41:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** void arm_bitreversal_64(
+  42:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****         uint64_t *pSrc,
+  43:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   const uint16_t bitRevLen,
+  44:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   const uint16_t *pBitRevTab)
+  45:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** {
+  30              		.loc 1 45 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 45 1 is_stmt 0 view .LVU1
+  35 0000 70B5     		push	{r4, r5, r6, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 16
+  38              		.cfi_offset 4, -16
+  39              		.cfi_offset 5, -12
+  40              		.cfi_offset 6, -8
+  41              		.cfi_offset 14, -4
+  46:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   uint64_t a, b, i, tmp;
+  42              		.loc 1 46 3 is_stmt 1 view .LVU2
+  47:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  48:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   for (i = 0; i < bitRevLen; )
+  43              		.loc 1 48 3 view .LVU3
+  44              	.LVL1:
+  45              		.loc 1 48 10 is_stmt 0 view .LVU4
+  46 0002 4FF0000E 		mov	lr, #0
+  47 0006 7646     		mov	r6, lr
+  48              		.loc 1 48 3 view .LVU5
+  49 0008 27E0     		b	.L2
+  50              	.LVL2:
+  51              	.L3:
+  49:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   {
+  50:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      a = pBitRevTab[i    ] >> 2;
+  52              		.loc 1 50 6 is_stmt 1 view .LVU6
+  53              		.loc 1 50 20 is_stmt 0 view .LVU7
+  54 000a 32F81EC0 		ldrh	ip, [r2, lr, lsl #1]
+  55              		.loc 1 50 28 view .LVU8
+  56 000e 4FEA9C0C 		lsr	ip, ip, #2
+  57              	.LVL3:
+  51:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      b = pBitRevTab[i + 1] >> 2;
+  58              		.loc 1 51 6 is_stmt 1 view .LVU9
+  59              		.loc 1 51 23 is_stmt 0 view .LVU10
+  60 0012 0EF10103 		add	r3, lr, #1
+  61              		.loc 1 51 20 view .LVU11
+  62 0016 32F81330 		ldrh	r3, [r2, r3, lsl #1]
+  63              		.loc 1 51 28 view .LVU12
+  64 001a 9B08     		lsrs	r3, r3, #2
+ARM GAS  /tmp/cchtyX3s.s 			page 3
+
+
+  65              	.LVL4:
+  52:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  53:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      //real
+  54:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      tmp = pSrc[a];
+  66              		.loc 1 54 6 is_stmt 1 view .LVU13
+  67              		.loc 1 54 16 is_stmt 0 view .LVU14
+  68 001c 00EBCC05 		add	r5, r0, ip, lsl #3
+  69              		.loc 1 54 10 view .LVU15
+  70 0020 95ED007B 		vldr.64	d7, [r5]	@ int
+  71              	.LVL5:
+  55:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[a] = pSrc[b];
+  72              		.loc 1 55 6 is_stmt 1 view .LVU16
+  73              		.loc 1 55 20 is_stmt 0 view .LVU17
+  74 0024 00EBC304 		add	r4, r0, r3, lsl #3
+  75 0028 94ED006B 		vldr.64	d6, [r4]	@ int
+  76              		.loc 1 55 14 view .LVU18
+  77 002c 85ED006B 		vstr.64	d6, [r5]	@ int
+  56:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[b] = tmp;
+  78              		.loc 1 56 6 is_stmt 1 view .LVU19
+  79              		.loc 1 56 14 is_stmt 0 view .LVU20
+  80 0030 84ED007B 		vstr.64	d7, [r4]	@ int
+  57:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  58:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      //complex
+  59:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      tmp = pSrc[a+1];
+  81              		.loc 1 59 6 is_stmt 1 view .LVU21
+  82              		.loc 1 59 18 is_stmt 0 view .LVU22
+  83 0034 0CF1010C 		add	ip, ip, #1
+  84              	.LVL6:
+  85              		.loc 1 59 16 view .LVU23
+  86 0038 00EBCC0C 		add	ip, r0, ip, lsl #3
+  87              	.LVL7:
+  88              		.loc 1 59 10 view .LVU24
+  89 003c DCE90045 		ldrd	r4, [ip]
+  90              	.LVL8:
+  60:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[a+1] = pSrc[b+1];
+  91              		.loc 1 60 6 is_stmt 1 view .LVU25
+  92              		.loc 1 60 24 is_stmt 0 view .LVU26
+  93 0040 0133     		adds	r3, r3, #1
+  94              	.LVL9:
+  95              		.loc 1 60 22 view .LVU27
+  96 0042 00EBC303 		add	r3, r0, r3, lsl #3
+  97              	.LVL10:
+  98              		.loc 1 60 22 view .LVU28
+  99 0046 93ED007B 		vldr.64	d7, [r3]	@ int
+ 100              		.loc 1 60 16 view .LVU29
+ 101 004a 8CED007B 		vstr.64	d7, [ip]	@ int
+  61:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[b+1] = tmp;
+ 102              		.loc 1 61 6 is_stmt 1 view .LVU30
+ 103              		.loc 1 61 16 is_stmt 0 view .LVU31
+ 104 004e C3E90045 		strd	r4, [r3]
+  62:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  63:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****     i += 2;
+ 105              		.loc 1 63 5 is_stmt 1 view .LVU32
+ 106              		.loc 1 63 7 is_stmt 0 view .LVU33
+ 107 0052 1EF1020E 		adds	lr, lr, #2
+ 108              	.LVL11:
+ 109              		.loc 1 63 7 view .LVU34
+ARM GAS  /tmp/cchtyX3s.s 			page 4
+
+
+ 110 0056 46F10006 		adc	r6, r6, #0
+ 111              	.LVL12:
+ 112              	.L2:
+  48:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   {
+ 113              		.loc 1 48 17 is_stmt 1 discriminator 1 view .LVU35
+ 114 005a 8E45     		cmp	lr, r1
+ 115 005c 76F10003 		sbcs	r3, r6, #0
+ 116 0060 D3D3     		bcc	.L3
+  64:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   }
+  65:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** }
+ 117              		.loc 1 65 1 is_stmt 0 view .LVU36
+ 118 0062 70BD     		pop	{r4, r5, r6, pc}
+ 119              		.loc 1 65 1 view .LVU37
+ 120              		.cfi_endproc
+ 121              	.LFE121:
+ 123              		.section	.text.arm_bitreversal_32,"ax",%progbits
+ 124              		.align	1
+ 125              		.global	arm_bitreversal_32
+ 126              		.syntax unified
+ 127              		.thumb
+ 128              		.thumb_func
+ 130              	arm_bitreversal_32:
+ 131              	.LVL13:
+ 132              	.LFB122:
+  66:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  67:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** /**
+  68:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @brief         In-place 32 bit reversal function.
+  69:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @param[in,out] pSrc        points to in-place buffer of unknown 32-bit data type
+  70:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @param[in]     bitRevLen   bit reversal table length
+  71:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @param[in]     pBitRevTab  points to bit reversal table
+  72:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @return        none
+  73:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** */
+  74:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  75:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** void arm_bitreversal_32(
+  76:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****         uint32_t *pSrc,
+  77:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   const uint16_t bitRevLen,
+  78:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   const uint16_t *pBitRevTab)
+  79:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** {
+ 133              		.loc 1 79 1 is_stmt 1 view -0
+ 134              		.cfi_startproc
+ 135              		@ args = 0, pretend = 0, frame = 0
+ 136              		@ frame_needed = 0, uses_anonymous_args = 0
+ 137              		.loc 1 79 1 is_stmt 0 view .LVU39
+ 138 0000 30B5     		push	{r4, r5, lr}
+ 139              	.LCFI1:
+ 140              		.cfi_def_cfa_offset 12
+ 141              		.cfi_offset 4, -12
+ 142              		.cfi_offset 5, -8
+ 143              		.cfi_offset 14, -4
+  80:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   uint32_t a, b, i, tmp;
+ 144              		.loc 1 80 3 is_stmt 1 view .LVU40
+  81:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  82:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   for (i = 0; i < bitRevLen; )
+ 145              		.loc 1 82 3 view .LVU41
+ 146              	.LVL14:
+ 147              		.loc 1 82 10 is_stmt 0 view .LVU42
+ 148 0002 4FF0000E 		mov	lr, #0
+ARM GAS  /tmp/cchtyX3s.s 			page 5
+
+
+ 149              		.loc 1 82 3 view .LVU43
+ 150 0006 1DE0     		b	.L6
+ 151              	.LVL15:
+ 152              	.L7:
+  83:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   {
+  84:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      a = pBitRevTab[i    ] >> 2;
+ 153              		.loc 1 84 6 is_stmt 1 view .LVU44
+ 154              		.loc 1 84 20 is_stmt 0 view .LVU45
+ 155 0008 32F81EC0 		ldrh	ip, [r2, lr, lsl #1]
+ 156              		.loc 1 84 28 view .LVU46
+ 157 000c 4FEA9C0C 		lsr	ip, ip, #2
+ 158              	.LVL16:
+  85:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      b = pBitRevTab[i + 1] >> 2;
+ 159              		.loc 1 85 6 is_stmt 1 view .LVU47
+ 160              		.loc 1 85 20 is_stmt 0 view .LVU48
+ 161 0010 0EF10103 		add	r3, lr, #1
+ 162 0014 32F81330 		ldrh	r3, [r2, r3, lsl #1]
+ 163              		.loc 1 85 28 view .LVU49
+ 164 0018 9B08     		lsrs	r3, r3, #2
+ 165              	.LVL17:
+  86:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  87:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      //real
+  88:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      tmp = pSrc[a];
+ 166              		.loc 1 88 6 is_stmt 1 view .LVU50
+ 167              		.loc 1 88 10 is_stmt 0 view .LVU51
+ 168 001a 50F82C40 		ldr	r4, [r0, ip, lsl #2]
+ 169              	.LVL18:
+  89:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[a] = pSrc[b];
+ 170              		.loc 1 89 6 is_stmt 1 view .LVU52
+ 171              		.loc 1 89 14 is_stmt 0 view .LVU53
+ 172 001e 50F82350 		ldr	r5, [r0, r3, lsl #2]
+ 173 0022 40F82C50 		str	r5, [r0, ip, lsl #2]
+  90:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[b] = tmp;
+ 174              		.loc 1 90 6 is_stmt 1 view .LVU54
+ 175              		.loc 1 90 14 is_stmt 0 view .LVU55
+ 176 0026 40F82340 		str	r4, [r0, r3, lsl #2]
+  91:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  92:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      //complex
+  93:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      tmp = pSrc[a+1];
+ 177              		.loc 1 93 6 is_stmt 1 view .LVU56
+ 178              		.loc 1 93 16 is_stmt 0 view .LVU57
+ 179 002a 0CF1010C 		add	ip, ip, #1
+ 180              	.LVL19:
+ 181              		.loc 1 93 10 view .LVU58
+ 182 002e 50F82C40 		ldr	r4, [r0, ip, lsl #2]
+ 183              	.LVL20:
+  94:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[a+1] = pSrc[b+1];
+ 184              		.loc 1 94 6 is_stmt 1 view .LVU59
+ 185              		.loc 1 94 22 is_stmt 0 view .LVU60
+ 186 0032 0133     		adds	r3, r3, #1
+ 187              	.LVL21:
+ 188              		.loc 1 94 16 view .LVU61
+ 189 0034 50F82350 		ldr	r5, [r0, r3, lsl #2]
+ 190 0038 40F82C50 		str	r5, [r0, ip, lsl #2]
+  95:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[b+1] = tmp;
+ 191              		.loc 1 95 6 is_stmt 1 view .LVU62
+ 192              		.loc 1 95 16 is_stmt 0 view .LVU63
+ARM GAS  /tmp/cchtyX3s.s 			page 6
+
+
+ 193 003c 40F82340 		str	r4, [r0, r3, lsl #2]
+  96:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+  97:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****     i += 2;
+ 194              		.loc 1 97 5 is_stmt 1 view .LVU64
+ 195              		.loc 1 97 7 is_stmt 0 view .LVU65
+ 196 0040 0EF1020E 		add	lr, lr, #2
+ 197              	.LVL22:
+ 198              	.L6:
+  82:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   {
+ 199              		.loc 1 82 17 is_stmt 1 discriminator 1 view .LVU66
+ 200 0044 7145     		cmp	r1, lr
+ 201 0046 DFD8     		bhi	.L7
+  98:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   }
+  99:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** }
+ 202              		.loc 1 99 1 is_stmt 0 view .LVU67
+ 203 0048 30BD     		pop	{r4, r5, pc}
+ 204              		.cfi_endproc
+ 205              	.LFE122:
+ 207              		.section	.text.arm_bitreversal_16,"ax",%progbits
+ 208              		.align	1
+ 209              		.global	arm_bitreversal_16
+ 210              		.syntax unified
+ 211              		.thumb
+ 212              		.thumb_func
+ 214              	arm_bitreversal_16:
+ 215              	.LVL23:
+ 216              	.LFB123:
+ 100:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+ 101:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+ 102:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** /**
+ 103:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @brief         In-place 16 bit reversal function.
+ 104:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @param[in,out] pSrc        points to in-place buffer of unknown 16-bit data type
+ 105:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @param[in]     bitRevLen   bit reversal table length
+ 106:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @param[in]     pBitRevTab  points to bit reversal table
+ 107:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   @return        none
+ 108:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** */
+ 109:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+ 110:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** void arm_bitreversal_16(
+ 111:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****         uint16_t *pSrc,
+ 112:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   const uint16_t bitRevLen,
+ 113:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   const uint16_t *pBitRevTab)
+ 114:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** {
+ 217              		.loc 1 114 1 is_stmt 1 view -0
+ 218              		.cfi_startproc
+ 219              		@ args = 0, pretend = 0, frame = 0
+ 220              		@ frame_needed = 0, uses_anonymous_args = 0
+ 221              		.loc 1 114 1 is_stmt 0 view .LVU69
+ 222 0000 30B5     		push	{r4, r5, lr}
+ 223              	.LCFI2:
+ 224              		.cfi_def_cfa_offset 12
+ 225              		.cfi_offset 4, -12
+ 226              		.cfi_offset 5, -8
+ 227              		.cfi_offset 14, -4
+ 115:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   uint16_t a, b, i, tmp;
+ 228              		.loc 1 115 3 is_stmt 1 view .LVU70
+ 116:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+ 117:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   for (i = 0; i < bitRevLen; )
+ARM GAS  /tmp/cchtyX3s.s 			page 7
+
+
+ 229              		.loc 1 117 3 view .LVU71
+ 230              	.LVL24:
+ 231              		.loc 1 117 10 is_stmt 0 view .LVU72
+ 232 0002 4FF0000E 		mov	lr, #0
+ 233              		.loc 1 117 3 view .LVU73
+ 234 0006 1FE0     		b	.L10
+ 235              	.LVL25:
+ 236              	.L11:
+ 118:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   {
+ 119:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      a = pBitRevTab[i    ] >> 2;
+ 237              		.loc 1 119 6 is_stmt 1 view .LVU74
+ 238              		.loc 1 119 20 is_stmt 0 view .LVU75
+ 239 0008 32F81EC0 		ldrh	ip, [r2, lr, lsl #1]
+ 240              		.loc 1 119 8 view .LVU76
+ 241 000c 4FEA9C0C 		lsr	ip, ip, #2
+ 242              	.LVL26:
+ 120:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      b = pBitRevTab[i + 1] >> 2;
+ 243              		.loc 1 120 6 is_stmt 1 view .LVU77
+ 244              		.loc 1 120 20 is_stmt 0 view .LVU78
+ 245 0010 0EF10103 		add	r3, lr, #1
+ 246 0014 32F81330 		ldrh	r3, [r2, r3, lsl #1]
+ 247              		.loc 1 120 8 view .LVU79
+ 248 0018 9B08     		lsrs	r3, r3, #2
+ 249              	.LVL27:
+ 121:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+ 122:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      //real
+ 123:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      tmp = pSrc[a];
+ 250              		.loc 1 123 6 is_stmt 1 view .LVU80
+ 251              		.loc 1 123 10 is_stmt 0 view .LVU81
+ 252 001a 30F81C40 		ldrh	r4, [r0, ip, lsl #1]
+ 253              	.LVL28:
+ 124:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[a] = pSrc[b];
+ 254              		.loc 1 124 6 is_stmt 1 view .LVU82
+ 255              		.loc 1 124 20 is_stmt 0 view .LVU83
+ 256 001e 30F81350 		ldrh	r5, [r0, r3, lsl #1]
+ 257              		.loc 1 124 14 view .LVU84
+ 258 0022 20F81C50 		strh	r5, [r0, ip, lsl #1]	@ movhi
+ 125:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[b] = tmp;
+ 259              		.loc 1 125 6 is_stmt 1 view .LVU85
+ 260              		.loc 1 125 14 is_stmt 0 view .LVU86
+ 261 0026 20F81340 		strh	r4, [r0, r3, lsl #1]	@ movhi
+ 126:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+ 127:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      //complex
+ 128:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      tmp = pSrc[a+1];
+ 262              		.loc 1 128 6 is_stmt 1 view .LVU87
+ 263              		.loc 1 128 16 is_stmt 0 view .LVU88
+ 264 002a 0CF1010C 		add	ip, ip, #1
+ 265              	.LVL29:
+ 266              		.loc 1 128 10 view .LVU89
+ 267 002e 30F81C40 		ldrh	r4, [r0, ip, lsl #1]
+ 268              	.LVL30:
+ 129:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[a+1] = pSrc[b+1];
+ 269              		.loc 1 129 6 is_stmt 1 view .LVU90
+ 270              		.loc 1 129 22 is_stmt 0 view .LVU91
+ 271 0032 0133     		adds	r3, r3, #1
+ 272              	.LVL31:
+ 273              		.loc 1 129 22 view .LVU92
+ARM GAS  /tmp/cchtyX3s.s 			page 8
+
+
+ 274 0034 30F81350 		ldrh	r5, [r0, r3, lsl #1]
+ 275              		.loc 1 129 16 view .LVU93
+ 276 0038 20F81C50 		strh	r5, [r0, ip, lsl #1]	@ movhi
+ 130:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****      pSrc[b+1] = tmp;
+ 277              		.loc 1 130 6 is_stmt 1 view .LVU94
+ 278              		.loc 1 130 16 is_stmt 0 view .LVU95
+ 279 003c 20F81340 		strh	r4, [r0, r3, lsl #1]	@ movhi
+ 131:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** 
+ 132:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****     i += 2;
+ 280              		.loc 1 132 5 is_stmt 1 view .LVU96
+ 281              		.loc 1 132 7 is_stmt 0 view .LVU97
+ 282 0040 0EF1020E 		add	lr, lr, #2
+ 283              	.LVL32:
+ 284              		.loc 1 132 7 view .LVU98
+ 285 0044 1FFA8EFE 		uxth	lr, lr
+ 286              	.LVL33:
+ 287              	.L10:
+ 117:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   {
+ 288              		.loc 1 117 17 is_stmt 1 discriminator 1 view .LVU99
+ 289 0048 8E45     		cmp	lr, r1
+ 290 004a DDD3     		bcc	.L11
+ 133:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c ****   }
+ 134:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c **** }
+ 291              		.loc 1 134 1 is_stmt 0 view .LVU100
+ 292 004c 30BD     		pop	{r4, r5, pc}
+ 293              		.cfi_endproc
+ 294              	.LFE123:
+ 296              		.text
+ 297              	.Letext0:
+ 298              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 299              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ARM GAS  /tmp/cchtyX3s.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 arm_bitreversal2.c
+     /tmp/cchtyX3s.s:21     .text.arm_bitreversal_64:00000000 $t
+     /tmp/cchtyX3s.s:27     .text.arm_bitreversal_64:00000000 arm_bitreversal_64
+     /tmp/cchtyX3s.s:124    .text.arm_bitreversal_32:00000000 $t
+     /tmp/cchtyX3s.s:130    .text.arm_bitreversal_32:00000000 arm_bitreversal_32
+     /tmp/cchtyX3s.s:208    .text.arm_bitreversal_16:00000000 $t
+     /tmp/cchtyX3s.s:214    .text.arm_bitreversal_16:00000000 arm_bitreversal_16
+
+NO UNDEFINED SYMBOLS

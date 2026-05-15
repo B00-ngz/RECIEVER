@@ -1,0 +1,751 @@
+ARM GAS  /tmp/ccBNM5zn.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"arm_cfft_init_f32.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c"
+  20              		.section	.text.arm_cfft_init_f32,"ax",%progbits
+  21              		.align	1
+  22              		.global	arm_cfft_init_f32
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	arm_cfft_init_f32:
+  28              	.LVL0:
+  29              	.LFB121:
+   1:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** /* ----------------------------------------------------------------------
+   2:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * Project:      CMSIS DSP Library
+   3:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * Title:        arm_cfft_init_f32.c
+   4:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * Description:  Initialization function for cfft f32 instance
+   5:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  *
+   6:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * $Date:        23 April 2021
+   7:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * $Revision:    V1.9.0
+   8:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  *
+   9:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * Target Processor: Cortex-M and Cortex-A cores
+  10:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * -------------------------------------------------------------------- */
+  11:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** /*
+  12:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * Copyright (C) 2010-2021 ARM Limited or its affiliates. All rights reserved.
+  13:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  *
+  14:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * SPDX-License-Identifier: Apache-2.0
+  15:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  *
+  16:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * Licensed under the Apache License, Version 2.0 (the License); you may
+  17:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * not use this file except in compliance with the License.
+  18:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * You may obtain a copy of the License at
+  19:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  *
+  20:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * www.apache.org/licenses/LICENSE-2.0
+  21:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  *
+  22:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * Unless required by applicable law or agreed to in writing, software
+  23:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * distributed under the License is distributed on an AS IS BASIS, WITHOUT
+  24:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  25:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * See the License for the specific language governing permissions and
+  26:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  * limitations under the License.
+  27:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  */
+  28:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  29:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #define FFTINIT(EXT,SIZE)                                           \
+ARM GAS  /tmp/ccBNM5zn.s 			page 2
+
+
+  30:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   S->bitRevLength = arm_cfft_sR_##EXT##_len##SIZE.bitRevLength;        \
+  31:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   S->pBitRevTable = arm_cfft_sR_##EXT##_len##SIZE.pBitRevTable;         \
+  32:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   S->pTwiddle = arm_cfft_sR_##EXT##_len##SIZE.pTwiddle;
+  33:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  34:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** /**
+  35:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   @addtogroup ComplexFFT
+  36:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   @{
+  37:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  */
+  38:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  39:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** /**
+  40:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   @brief         Initialization function for the cfft f32 function
+  41:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   @param[in,out] S              points to an instance of the floating-point CFFT structure
+  42:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   @param[in]     fftLen         fft length (number of complex samples)
+  43:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   @return        execution status
+  44:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                    - \ref ARM_MATH_SUCCESS        : Operation successful
+  45:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                    - \ref ARM_MATH_ARGUMENT_ERROR : an error is detected
+  46:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  47:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   @par          Use of this function is mandatory only for the MVE version of the FFT.
+  48:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                 Other versions can still initialize directly the data structure using 
+  49:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                 variables declared in arm_const_structs.h
+  50:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  */
+  51:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  52:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #include "dsp/transform_functions.h"
+  53:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #include "arm_common_tables.h"
+  54:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #include "arm_const_structs.h"
+  55:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  56:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if defined(ARM_MATH_MVEF) && !defined(ARM_MATH_AUTOVECTORIZE)
+  57:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  58:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #include "arm_vec_fft.h"
+  59:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #include "arm_mve_tables.h"
+  60:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  61:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** arm_status arm_cfft_radix4by2_rearrange_twiddles_f32(arm_cfft_instance_f32 *S, int twidCoefModifier
+  62:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** {
+  63:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                                                                   
+  64:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         switch (S->fftLen >> (twidCoefModifier - 1)) {  
+  65:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  66:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) \
+  67:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             || defined(ARM_TABLE_TWIDDLECOEF_F32_4096)                                             
+  68:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 4096U:                                                                                
+  69:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride1_arr = rearranged_twiddle_tab_stride1_arr_4096_f32;
+  70:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride1  =  rearranged_twiddle_stride1_4096_f32;     
+  71:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  72:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride2_arr = rearranged_twiddle_tab_stride2_arr_4096_f32;
+  73:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride2  =  rearranged_twiddle_stride2_4096_f32;    
+  74:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  75:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride3_arr = rearranged_twiddle_tab_stride3_arr_4096_f32;
+  76:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride3  =  rearranged_twiddle_stride3_4096_f32;                 
+  77:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break; 
+  78:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif                                  
+  79:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  80:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) \
+  81:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             || defined(ARM_TABLE_TWIDDLECOEF_F32_1024) || defined(ARM_TABLE_TWIDDLECOEF_F32_2048)  
+  82:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 1024U:                                                                                
+  83:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride1_arr = rearranged_twiddle_tab_stride1_arr_1024_f32;
+  84:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride1  =  rearranged_twiddle_stride1_1024_f32;     
+  85:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  86:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride2_arr = rearranged_twiddle_tab_stride2_arr_1024_f32;
+ARM GAS  /tmp/ccBNM5zn.s 			page 3
+
+
+  87:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride2  =  rearranged_twiddle_stride2_1024_f32;    
+  88:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  89:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride3_arr = rearranged_twiddle_tab_stride3_arr_1024_f32;
+  90:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride3  =  rearranged_twiddle_stride3_1024_f32;                 
+  91:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                                                 
+  92:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  #endif 
+  93:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  94:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****  #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) \
+  95:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             || defined(ARM_TABLE_TWIDDLECOEF_F32_256) || defined(ARM_TABLE_TWIDDLECOEF_F32_512)    
+  96:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 256U:                                                                                 
+  97:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride1_arr = rearranged_twiddle_tab_stride1_arr_256_f32;
+  98:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride1  =  rearranged_twiddle_stride1_256_f32;     
+  99:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 100:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride2_arr = rearranged_twiddle_tab_stride2_arr_256_f32;
+ 101:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride2  =  rearranged_twiddle_stride2_256_f32;    
+ 102:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 103:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride3_arr = rearranged_twiddle_tab_stride3_arr_256_f32;
+ 104:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride3  =  rearranged_twiddle_stride3_256_f32;    
+ 105:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 106:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                     
+ 107:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 108:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 109:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) \
+ 110:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             || defined(ARM_TABLE_TWIDDLECOEF_F32_64) || defined(ARM_TABLE_TWIDDLECOEF_F32_128)
+ 111:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 64U:                                                                                  
+ 112:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride1_arr = rearranged_twiddle_tab_stride1_arr_64_f32;
+ 113:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride1  =  rearranged_twiddle_stride1_64_f32;     
+ 114:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 115:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride2_arr = rearranged_twiddle_tab_stride2_arr_64_f32;
+ 116:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride2  =  rearranged_twiddle_stride2_64_f32;    
+ 117:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 118:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride3_arr = rearranged_twiddle_tab_stride3_arr_64_f32;
+ 119:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride3  =  rearranged_twiddle_stride3_64_f32;                   
+ 120:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;  
+ 121:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif                                                                               
+ 122:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****               
+ 123:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) \
+ 124:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             || defined(ARM_TABLE_TWIDDLECOEF_F32_16) || defined(ARM_TABLE_TWIDDLECOEF_F32_32)      
+ 125:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 16U:                                                                                  
+ 126:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride1_arr = rearranged_twiddle_tab_stride1_arr_16_f32;
+ 127:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride1  =  rearranged_twiddle_stride1_16_f32;     
+ 128:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 129:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride2_arr = rearranged_twiddle_tab_stride2_arr_16_f32;
+ 130:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride2  =  rearranged_twiddle_stride2_16_f32;    
+ 131:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 132:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_tab_stride3_arr = rearranged_twiddle_tab_stride3_arr_16_f32;
+ 133:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->rearranged_twiddle_stride3  =  rearranged_twiddle_stride3_16_f32;                   
+ 134:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;  
+ 135:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif                                                                               
+ 136:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                                                                                                    
+ 137:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         default:  
+ 138:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             return(ARM_MATH_ARGUMENT_ERROR);                                                       
+ 139:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                                                 
+ 140:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /* invalid sizes already filtered */                                                   
+ 141:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         }                                                                                          
+ 142:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 143:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         return(ARM_MATH_SUCCESS);
+ARM GAS  /tmp/ccBNM5zn.s 			page 4
+
+
+ 144:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 145:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** }
+ 146:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 147:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** arm_status arm_cfft_init_f32(
+ 148:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   arm_cfft_instance_f32 * S,
+ 149:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   uint16_t fftLen)
+ 150:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** {
+ 151:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 152:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         /*  Initialise the default arm status */                                
+ 153:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         arm_status status = ARM_MATH_SUCCESS;                                   
+ 154:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                                                                                 
+ 155:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         /*  Initialise the FFT length */                                        
+ 156:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         S->fftLen = fftLen;                                                     
+ 157:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                                                                                 
+ 158:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         /*  Initialise the Twiddle coefficient pointer */                       
+ 159:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         S->pTwiddle = NULL;                         
+ 160:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                                                                                 
+ 161:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                                                                                 
+ 162:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         /*  Initializations of Instance structure depending on the FFT length */
+ 163:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         switch (S->fftLen) {                                                    
+ 164:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 4096 point FFT */   
+ 165:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_BITREVIDX_
+ 166:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 4096U:  
+ 167:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initialise the bit reversal table modifier */                   
+ 168:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->bitRevLength = ARMBITREVINDEXTABLE_FIXED_4096_TABLE_LENGTH;      
+ 169:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pBitRevTable = (uint16_t *)armBitRevIndexTable_fixed_4096;   
+ 170:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pTwiddle = (float32_t *)twiddleCoef_4096;       
+ 171:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status=arm_cfft_radix4by2_rearrange_twiddles_f32(S, 1);               
+ 172:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                              
+ 173:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 174:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 175:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_BITREVIDX_
+ 176:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 2048 point FFT */   
+ 177:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 2048U:                                                             
+ 178:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initialise the bit reversal table modifier */                   
+ 179:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->bitRevLength = ARMBITREVINDEXTABLE_FIXED_2048_TABLE_LENGTH;      
+ 180:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pBitRevTable = (uint16_t *)armBitRevIndexTable_fixed_2048;
+ 181:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pTwiddle = (float32_t *)twiddleCoef_2048;          
+ 182:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status=arm_cfft_radix4by2_rearrange_twiddles_f32(S, 2);           
+ 183:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;     
+ 184:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 185:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 186:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_BITREVIDX_
+ 187:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 1024 point FFT */   
+ 188:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 1024U:                                                             
+ 189:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initialise the bit reversal table modifier */                   
+ 190:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->bitRevLength = ARMBITREVINDEXTABLE_FIXED_1024_TABLE_LENGTH;      
+ 191:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pBitRevTable = (uint16_t *)armBitRevIndexTable_fixed_1024; 
+ 192:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pTwiddle = (float32_t *)twiddleCoef_1024;         
+ 193:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status=arm_cfft_radix4by2_rearrange_twiddles_f32(S, 1);           
+ 194:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                              
+ 195:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 196:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 197:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_BITREVIDX_
+ 198:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 512 point FFT */    
+ 199:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 512U:                                                              
+ 200:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initialise the bit reversal table modifier */                   
+ARM GAS  /tmp/ccBNM5zn.s 			page 5
+
+
+ 201:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->bitRevLength = ARMBITREVINDEXTABLE_FIXED_512_TABLE_LENGTH;       
+ 202:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pBitRevTable = (uint16_t *)armBitRevIndexTable_fixed_512;  
+ 203:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pTwiddle = (float32_t *)twiddleCoef_512;         
+ 204:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status=arm_cfft_radix4by2_rearrange_twiddles_f32(S, 2);           
+ 205:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                              
+ 206:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 207:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 208:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_BITREVIDX_
+ 209:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 256U:                                                              
+ 210:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->bitRevLength = ARMBITREVINDEXTABLE_FIXED_256_TABLE_LENGTH;       
+ 211:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pBitRevTable = (uint16_t *)armBitRevIndexTable_fixed_256; 
+ 212:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pTwiddle = (float32_t *)twiddleCoef_256;          
+ 213:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status=arm_cfft_radix4by2_rearrange_twiddles_f32(S, 1);           
+ 214:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;  
+ 215:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif                                                            
+ 216:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                  
+ 217:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_BITREVIDX_
+ 218:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 128U:                                                              
+ 219:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->bitRevLength = ARMBITREVINDEXTABLE_FIXED_128_TABLE_LENGTH;       
+ 220:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pBitRevTable = (uint16_t *)armBitRevIndexTable_fixed_128; 
+ 221:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pTwiddle = (float32_t *)twiddleCoef_128;          
+ 222:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status=arm_cfft_radix4by2_rearrange_twiddles_f32(S, 2);           
+ 223:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                              
+ 224:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 225:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 226:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_BITREVIDX_
+ 227:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 64U:                                                               
+ 228:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->bitRevLength = ARMBITREVINDEXTABLE_FIXED_64_TABLE_LENGTH;        
+ 229:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pBitRevTable = (uint16_t *)armBitRevIndexTable_fixed_64;  
+ 230:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pTwiddle = (float32_t *)twiddleCoef_64;          
+ 231:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status=arm_cfft_radix4by2_rearrange_twiddles_f32(S, 1);           
+ 232:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                              
+ 233:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 234:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 235:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_BITREVIDX_
+ 236:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 32U:                                                               
+ 237:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->bitRevLength = ARMBITREVINDEXTABLE_FIXED_32_TABLE_LENGTH;        
+ 238:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pBitRevTable = (uint16_t *)armBitRevIndexTable_fixed_32;  
+ 239:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pTwiddle = (float32_t *)twiddleCoef_32;          
+ 240:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status=arm_cfft_radix4by2_rearrange_twiddles_f32(S, 2);           
+ 241:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                              
+ 242:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 243:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 244:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_BITREVIDX_
+ 245:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 16U:                                                               
+ 246:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 16 point FFT */     
+ 247:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->bitRevLength = ARMBITREVINDEXTABLE_FIXED_16_TABLE_LENGTH;        
+ 248:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pBitRevTable = (uint16_t *)armBitRevIndexTable_fixed_16; 
+ 249:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             S->pTwiddle = (float32_t *)twiddleCoef_16;           
+ 250:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status=arm_cfft_radix4by2_rearrange_twiddles_f32(S, 1);           
+ 251:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                              
+ 252:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif                                                                             
+ 253:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                                                                                 
+ 254:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         default:                                                                
+ 255:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Reporting argument error if fftSize is not valid value */       
+ 256:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status = ARM_MATH_ARGUMENT_ERROR;                                   
+ 257:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;                                                              
+ARM GAS  /tmp/ccBNM5zn.s 			page 6
+
+
+ 258:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         }                                                                       
+ 259:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                                                                                 
+ 260:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****                                                                                 
+ 261:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         return (status);     
+ 262:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** }
+ 263:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #else
+ 264:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** arm_status arm_cfft_init_f32(
+ 265:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   arm_cfft_instance_f32 * S,
+ 266:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****   uint16_t fftLen)
+ 267:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** {
+  30              		.loc 1 267 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		@ link register save eliminated.
+ 268:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         /*  Initialise the default arm status */
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         arm_status status = ARM_MATH_SUCCESS;
+  35              		.loc 1 269 9 view .LVU1
+ 270:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 271:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         /*  Initialise the FFT length */
+ 272:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         S->fftLen = fftLen;
+  36              		.loc 1 272 9 view .LVU2
+  37              		.loc 1 272 19 is_stmt 0 view .LVU3
+  38 0000 0180     		strh	r1, [r0]	@ movhi
+ 273:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 274:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         /*  Initialise the Twiddle coefficient pointer */
+ 275:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         S->pTwiddle = NULL;
+  39              		.loc 1 275 9 is_stmt 1 view .LVU4
+  40              		.loc 1 275 21 is_stmt 0 view .LVU5
+  41 0002 0023     		movs	r3, #0
+  42 0004 4360     		str	r3, [r0, #4]
+ 276:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 277:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 278:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         /*  Initializations of Instance structure depending on the FFT length */
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         switch (S->fftLen) {
+  43              		.loc 1 279 9 is_stmt 1 view .LVU6
+  44 0006 B1F5807F 		cmp	r1, #256
+  45 000a 55D0     		beq	.L2
+  46 000c 12D9     		bls	.L15
+  47 000e B1F5006F 		cmp	r1, #2048
+  48 0012 3FD0     		beq	.L10
+  49 0014 32D8     		bhi	.L11
+  50 0016 B1F5007F 		cmp	r1, #512
+  51 001a 44D0     		beq	.L12
+  52 001c B1F5806F 		cmp	r1, #1024
+  53 0020 29D1     		bne	.L16
+ 280:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 281:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 4096 point FFT */
+ 282:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 4096U:
+ 283:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initialise the bit reversal table modifier */
+ 284:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             FFTINIT(f32,4096);
+ 285:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 286:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 287:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 288:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 289:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 2048 point FFT */
+ 290:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 2048U:
+ARM GAS  /tmp/ccBNM5zn.s 			page 7
+
+
+ 291:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initialise the bit reversal table modifier */
+ 292:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             FFTINIT(f32,2048);
+ 293:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 294:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 295:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 296:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 297:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 298:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 1024 point FFT */
+ 299:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 1024U:
+ 300:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initialise the bit reversal table modifier */
+ 301:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             FFTINIT(f32,1024);
+  54              		.loc 1 301 13 view .LVU7
+  55 0022 344B     		ldr	r3, .L19
+  56 0024 9A89     		ldrh	r2, [r3, #12]
+  57 0026 8281     		strh	r2, [r0, #12]	@ movhi
+  58              		.loc 1 301 13 view .LVU8
+  59 0028 9A68     		ldr	r2, [r3, #8]
+  60 002a 8260     		str	r2, [r0, #8]
+  61              		.loc 1 301 13 view .LVU9
+  62 002c 5B68     		ldr	r3, [r3, #4]
+  63 002e 4360     		str	r3, [r0, #4]
+  64              		.loc 1 301 30 view .LVU10
+ 302:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 303:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+  65              		.loc 1 303 13 view .LVU11
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  66              		.loc 1 269 20 is_stmt 0 view .LVU12
+  67 0030 0020     		movs	r0, #0
+  68              	.LVL1:
+  69              		.loc 1 303 13 view .LVU13
+  70 0032 7047     		bx	lr
+  71              	.LVL2:
+  72              	.L15:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+  73              		.loc 1 279 9 view .LVU14
+  74 0034 4029     		cmp	r1, #64
+  75 0036 48D0     		beq	.L4
+  76 0038 0FD8     		bhi	.L5
+  77 003a 1029     		cmp	r1, #16
+  78 003c 4ED0     		beq	.L6
+  79 003e 2029     		cmp	r1, #32
+  80 0040 08D1     		bne	.L17
+ 304:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 305:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 306:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 307:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 512 point FFT */
+ 308:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 512U:
+ 309:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initialise the bit reversal table modifier */
+ 310:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             FFTINIT(f32,512);
+ 311:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 312:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 313:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 314:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 315:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 256U:
+ 316:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             FFTINIT(f32,256);
+ 317:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 318:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ARM GAS  /tmp/ccBNM5zn.s 			page 8
+
+
+ 319:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 320:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 321:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 128U:
+ 322:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             FFTINIT(f32,128);
+ 323:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 324:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 325:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 326:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 327:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 64U:
+ 328:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             FFTINIT(f32,64);
+ 329:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 330:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 331:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 332:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 333:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 32U:
+ 334:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             FFTINIT(f32,32);
+  81              		.loc 1 334 13 is_stmt 1 view .LVU15
+  82 0042 2D4B     		ldr	r3, .L19+4
+  83 0044 9A89     		ldrh	r2, [r3, #12]
+  84 0046 8281     		strh	r2, [r0, #12]	@ movhi
+  85              		.loc 1 334 13 view .LVU16
+  86 0048 9A68     		ldr	r2, [r3, #8]
+  87 004a 8260     		str	r2, [r0, #8]
+  88              		.loc 1 334 13 view .LVU17
+  89 004c 5B68     		ldr	r3, [r3, #4]
+  90 004e 4360     		str	r3, [r0, #4]
+  91              		.loc 1 334 28 view .LVU18
+ 335:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+  92              		.loc 1 335 13 view .LVU19
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+  93              		.loc 1 269 20 is_stmt 0 view .LVU20
+  94 0050 0020     		movs	r0, #0
+  95              	.LVL3:
+  96              		.loc 1 335 13 view .LVU21
+  97 0052 7047     		bx	lr
+  98              	.LVL4:
+  99              	.L17:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 100              		.loc 1 279 9 view .LVU22
+ 101 0054 4FF0FF30 		mov	r0, #-1
+ 102              	.LVL5:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 103              		.loc 1 279 9 view .LVU23
+ 104 0058 7047     		bx	lr
+ 105              	.LVL6:
+ 106              	.L5:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 107              		.loc 1 279 9 view .LVU24
+ 108 005a 8029     		cmp	r1, #128
+ 109 005c 08D1     		bne	.L18
+ 322:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 110              		.loc 1 322 13 is_stmt 1 view .LVU25
+ 111 005e 274B     		ldr	r3, .L19+8
+ 112 0060 9A89     		ldrh	r2, [r3, #12]
+ 113 0062 8281     		strh	r2, [r0, #12]	@ movhi
+ 322:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 114              		.loc 1 322 13 view .LVU26
+ARM GAS  /tmp/ccBNM5zn.s 			page 9
+
+
+ 115 0064 9A68     		ldr	r2, [r3, #8]
+ 116 0066 8260     		str	r2, [r0, #8]
+ 322:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 117              		.loc 1 322 13 view .LVU27
+ 118 0068 5B68     		ldr	r3, [r3, #4]
+ 119 006a 4360     		str	r3, [r0, #4]
+ 322:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 120              		.loc 1 322 29 view .LVU28
+ 323:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 121              		.loc 1 323 13 view .LVU29
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 122              		.loc 1 269 20 is_stmt 0 view .LVU30
+ 123 006c 0020     		movs	r0, #0
+ 124              	.LVL7:
+ 323:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 125              		.loc 1 323 13 view .LVU31
+ 126 006e 7047     		bx	lr
+ 127              	.LVL8:
+ 128              	.L18:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 129              		.loc 1 279 9 view .LVU32
+ 130 0070 4FF0FF30 		mov	r0, #-1
+ 131              	.LVL9:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 132              		.loc 1 279 9 view .LVU33
+ 133 0074 7047     		bx	lr
+ 134              	.LVL10:
+ 135              	.L16:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 136              		.loc 1 279 9 view .LVU34
+ 137 0076 4FF0FF30 		mov	r0, #-1
+ 138              	.LVL11:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 139              		.loc 1 279 9 view .LVU35
+ 140 007a 7047     		bx	lr
+ 141              	.LVL12:
+ 142              	.L11:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 143              		.loc 1 279 9 view .LVU36
+ 144 007c B1F5805F 		cmp	r1, #4096
+ 145 0080 35D1     		bne	.L14
+ 284:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 146              		.loc 1 284 13 is_stmt 1 view .LVU37
+ 147 0082 1F4B     		ldr	r3, .L19+12
+ 148 0084 9A89     		ldrh	r2, [r3, #12]
+ 149 0086 8281     		strh	r2, [r0, #12]	@ movhi
+ 284:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 150              		.loc 1 284 13 view .LVU38
+ 151 0088 9A68     		ldr	r2, [r3, #8]
+ 152 008a 8260     		str	r2, [r0, #8]
+ 284:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 153              		.loc 1 284 13 view .LVU39
+ 154 008c 5B68     		ldr	r3, [r3, #4]
+ 155 008e 4360     		str	r3, [r0, #4]
+ 284:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 156              		.loc 1 284 30 view .LVU40
+ 285:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ARM GAS  /tmp/ccBNM5zn.s 			page 10
+
+
+ 157              		.loc 1 285 13 view .LVU41
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 158              		.loc 1 269 20 is_stmt 0 view .LVU42
+ 159 0090 0020     		movs	r0, #0
+ 160              	.LVL13:
+ 285:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 161              		.loc 1 285 13 view .LVU43
+ 162 0092 7047     		bx	lr
+ 163              	.LVL14:
+ 164              	.L10:
+ 292:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 165              		.loc 1 292 13 is_stmt 1 view .LVU44
+ 166 0094 1B4B     		ldr	r3, .L19+16
+ 167 0096 9A89     		ldrh	r2, [r3, #12]
+ 168 0098 8281     		strh	r2, [r0, #12]	@ movhi
+ 292:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 169              		.loc 1 292 13 view .LVU45
+ 170 009a 9A68     		ldr	r2, [r3, #8]
+ 171 009c 8260     		str	r2, [r0, #8]
+ 292:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 172              		.loc 1 292 13 view .LVU46
+ 173 009e 5B68     		ldr	r3, [r3, #4]
+ 174 00a0 4360     		str	r3, [r0, #4]
+ 292:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 175              		.loc 1 292 30 view .LVU47
+ 294:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 176              		.loc 1 294 13 view .LVU48
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 177              		.loc 1 269 20 is_stmt 0 view .LVU49
+ 178 00a2 0020     		movs	r0, #0
+ 179              	.LVL15:
+ 294:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 180              		.loc 1 294 13 view .LVU50
+ 181 00a4 7047     		bx	lr
+ 182              	.LVL16:
+ 183              	.L12:
+ 310:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 184              		.loc 1 310 13 is_stmt 1 view .LVU51
+ 185 00a6 184B     		ldr	r3, .L19+20
+ 186 00a8 9A89     		ldrh	r2, [r3, #12]
+ 187 00aa 8281     		strh	r2, [r0, #12]	@ movhi
+ 310:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 188              		.loc 1 310 13 view .LVU52
+ 189 00ac 9A68     		ldr	r2, [r3, #8]
+ 190 00ae 8260     		str	r2, [r0, #8]
+ 310:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 191              		.loc 1 310 13 view .LVU53
+ 192 00b0 5B68     		ldr	r3, [r3, #4]
+ 193 00b2 4360     		str	r3, [r0, #4]
+ 310:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 194              		.loc 1 310 29 view .LVU54
+ 311:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 195              		.loc 1 311 13 view .LVU55
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 196              		.loc 1 269 20 is_stmt 0 view .LVU56
+ 197 00b4 0020     		movs	r0, #0
+ 198              	.LVL17:
+ARM GAS  /tmp/ccBNM5zn.s 			page 11
+
+
+ 311:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 199              		.loc 1 311 13 view .LVU57
+ 200 00b6 7047     		bx	lr
+ 201              	.LVL18:
+ 202              	.L2:
+ 316:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 203              		.loc 1 316 13 is_stmt 1 view .LVU58
+ 204 00b8 144B     		ldr	r3, .L19+24
+ 205 00ba 9A89     		ldrh	r2, [r3, #12]
+ 206 00bc 8281     		strh	r2, [r0, #12]	@ movhi
+ 316:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 207              		.loc 1 316 13 view .LVU59
+ 208 00be 9A68     		ldr	r2, [r3, #8]
+ 209 00c0 8260     		str	r2, [r0, #8]
+ 316:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 210              		.loc 1 316 13 view .LVU60
+ 211 00c2 5B68     		ldr	r3, [r3, #4]
+ 212 00c4 4360     		str	r3, [r0, #4]
+ 316:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 213              		.loc 1 316 29 view .LVU61
+ 317:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 214              		.loc 1 317 13 view .LVU62
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 215              		.loc 1 269 20 is_stmt 0 view .LVU63
+ 216 00c6 0020     		movs	r0, #0
+ 217              	.LVL19:
+ 317:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 218              		.loc 1 317 13 view .LVU64
+ 219 00c8 7047     		bx	lr
+ 220              	.LVL20:
+ 221              	.L4:
+ 328:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 222              		.loc 1 328 13 is_stmt 1 view .LVU65
+ 223 00ca 114B     		ldr	r3, .L19+28
+ 224 00cc 9A89     		ldrh	r2, [r3, #12]
+ 225 00ce 8281     		strh	r2, [r0, #12]	@ movhi
+ 328:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 226              		.loc 1 328 13 view .LVU66
+ 227 00d0 9A68     		ldr	r2, [r3, #8]
+ 228 00d2 8260     		str	r2, [r0, #8]
+ 328:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 229              		.loc 1 328 13 view .LVU67
+ 230 00d4 5B68     		ldr	r3, [r3, #4]
+ 231 00d6 4360     		str	r3, [r0, #4]
+ 328:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 232              		.loc 1 328 28 view .LVU68
+ 329:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 233              		.loc 1 329 13 view .LVU69
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 234              		.loc 1 269 20 is_stmt 0 view .LVU70
+ 235 00d8 0020     		movs	r0, #0
+ 236              	.LVL21:
+ 329:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 237              		.loc 1 329 13 view .LVU71
+ 238 00da 7047     		bx	lr
+ 239              	.LVL22:
+ 240              	.L6:
+ARM GAS  /tmp/ccBNM5zn.s 			page 12
+
+
+ 336:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif 
+ 337:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 338:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 339:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         case 16U:
+ 340:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Initializations of structure parameters for 16 point FFT */
+ 341:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             FFTINIT(f32,16);
+ 241              		.loc 1 341 13 is_stmt 1 view .LVU72
+ 242 00dc 0D4B     		ldr	r3, .L19+32
+ 243 00de 9A89     		ldrh	r2, [r3, #12]
+ 244 00e0 8281     		strh	r2, [r0, #12]	@ movhi
+ 245              		.loc 1 341 13 view .LVU73
+ 246 00e2 9A68     		ldr	r2, [r3, #8]
+ 247 00e4 8260     		str	r2, [r0, #8]
+ 248              		.loc 1 341 13 view .LVU74
+ 249 00e6 5B68     		ldr	r3, [r3, #4]
+ 250 00e8 4360     		str	r3, [r0, #4]
+ 251              		.loc 1 341 28 view .LVU75
+ 342:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 252              		.loc 1 342 13 view .LVU76
+ 269:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 253              		.loc 1 269 20 is_stmt 0 view .LVU77
+ 254 00ea 0020     		movs	r0, #0
+ 255              	.LVL23:
+ 256              		.loc 1 342 13 view .LVU78
+ 257 00ec 7047     		bx	lr
+ 258              	.LVL24:
+ 259              	.L14:
+ 279:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #if !defined(ARM_DSP_CONFIG_TABLES) || defined(ARM_ALL_FFT_TABLES) || (defined(ARM_TABLE_TWIDDLECOE
+ 260              		.loc 1 279 9 view .LVU79
+ 261 00ee 4FF0FF30 		mov	r0, #-1
+ 262              	.LVL25:
+ 343:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** #endif
+ 344:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 345:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         default:
+ 346:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             /*  Reporting argument error if fftSize is not valid value */
+ 347:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             status = ARM_MATH_ARGUMENT_ERROR;
+ 348:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****             break;
+ 349:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         }
+ 350:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 351:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** 
+ 352:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c ****         return (status);
+ 263              		.loc 1 352 9 is_stmt 1 view .LVU80
+ 353:Drivers/CMSIS/DSP/Source/TransformFunctions/arm_cfft_init_f32.c **** }
+ 264              		.loc 1 353 1 is_stmt 0 view .LVU81
+ 265 00f2 7047     		bx	lr
+ 266              	.L20:
+ 267              		.align	2
+ 268              	.L19:
+ 269 00f4 00000000 		.word	arm_cfft_sR_f32_len1024
+ 270 00f8 00000000 		.word	arm_cfft_sR_f32_len32
+ 271 00fc 00000000 		.word	arm_cfft_sR_f32_len128
+ 272 0100 00000000 		.word	arm_cfft_sR_f32_len4096
+ 273 0104 00000000 		.word	arm_cfft_sR_f32_len2048
+ 274 0108 00000000 		.word	arm_cfft_sR_f32_len512
+ 275 010c 00000000 		.word	arm_cfft_sR_f32_len256
+ 276 0110 00000000 		.word	arm_cfft_sR_f32_len64
+ 277 0114 00000000 		.word	arm_cfft_sR_f32_len16
+ARM GAS  /tmp/ccBNM5zn.s 			page 13
+
+
+ 278              		.cfi_endproc
+ 279              	.LFE121:
+ 281              		.text
+ 282              	.Letext0:
+ 283              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 284              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 285              		.file 4 "Drivers/CMSIS/DSP/Include/arm_math_types.h"
+ 286              		.file 5 "Drivers/CMSIS/DSP/Include/dsp/transform_functions.h"
+ 287              		.file 6 "Drivers/CMSIS/DSP/Include/arm_const_structs.h"
+ARM GAS  /tmp/ccBNM5zn.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 arm_cfft_init_f32.c
+     /tmp/ccBNM5zn.s:21     .text.arm_cfft_init_f32:00000000 $t
+     /tmp/ccBNM5zn.s:27     .text.arm_cfft_init_f32:00000000 arm_cfft_init_f32
+     /tmp/ccBNM5zn.s:269    .text.arm_cfft_init_f32:000000f4 $d
+
+UNDEFINED SYMBOLS
+arm_cfft_sR_f32_len1024
+arm_cfft_sR_f32_len32
+arm_cfft_sR_f32_len128
+arm_cfft_sR_f32_len4096
+arm_cfft_sR_f32_len2048
+arm_cfft_sR_f32_len512
+arm_cfft_sR_f32_len256
+arm_cfft_sR_f32_len64
+arm_cfft_sR_f32_len16
