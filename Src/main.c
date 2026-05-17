@@ -62,11 +62,12 @@
 #define LCD_LINE_LEN        28
 
 static float32_t ookEnv = 0.0f;
+static float32_t ookAC  = 0.0f;
 #define OOK_ALPHA 0.0001f  
 
 /* In your private variables section */
 static float32_t envAttack = 1.0f;    /* instant attack */
-static float32_t envDecay  = 0.000277f; /* RC release, tune to your Fs */
+static float32_t envDecay  = 0.00277f; /* RC release, tune to your Fs */
 /* IIR filter: 4 biquad sections */
 #define BPF_STAGES          11
 
@@ -264,6 +265,8 @@ static uint32_t sampleCounter = 0;
 
 static float32_t envBuf[ADC_BUFFER];
 static float32_t OOKBuf[ADC_BUFFER];
+static float32_t ookDc = 2000.0f;
+#define OOK_DC_ALPHA  0.0000001f
 
 /* In your private variables — replace the Symbol_Timing state */
 static uint32_t sampleHigh  = 0;   /* samples signal has been HIGH */
@@ -273,7 +276,7 @@ static uint8_t  prevBit     = 0;   /* previous threshold state */
 #define SAMPLES_PER_TICK  (FS / 100)   /* samples in 10ms at 3.6 MHz */
 
 static uint8_t dacBit = 0;   /* current binary DAC output state */
-#define FIXED_THRESH   200.0f   /* tune this to your signal level */
+#define FIXED_THRESH   90.0f   /* tune this to your signal level */
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -408,7 +411,7 @@ int main(void)
         OOK_Envelope();
         // Morse_Decode();
         /* Step 3: Send to DAC */
-        // DAC_FillBuffer();
+        DAC_FillBuffer();
         LCD_UpdateMessage();
     }
     // LCD_UpdateMessage();
@@ -1143,7 +1146,7 @@ void Unpack_TripleADC(uint32_t *dma, uint16_t *out, uint32_t n_words)
 //     }
 // }
 
-#define DC_ALPHA 0.001f
+#define DC_ALPHA 0.00001f
 
 static void Remove_DC(void)
 {
@@ -1151,7 +1154,7 @@ static void Remove_DC(void)
     {
         float32_t x = (float32_t)ADC_OUT[i];
         dcBias = (1.0f - DC_ALPHA) * dcBias + DC_ALPHA * x;
-        inputBuf[i] = x-dcBias;
+        inputBuf[i] = x;
     }
 }
 
@@ -1440,7 +1443,7 @@ static void DAC_FillBuffer(void)
 {
     for (int i = 0; i < DAC_BUFFER; i++)
     {
-        float32_t x =OOKBuf[i];   // demodulated signal
+        float32_t x = ookAC;   // demodulated signal
 
         /* Scale and bias to DAC range (12-bit) */
         float32_t y = (x*4096.0f)+ 2048.0f;  // adjust gain and bias as needed
@@ -1469,26 +1472,52 @@ static void Morse_WordDone(void)
     }
 }
 
+// static void OOK_Envelope(void)
+// {
+//     for (int i = 0; i < ADC_BUFFER; i++)
+//     {
+//         float32_t x = envBuf[i];
+
+//         if (x > ookEnv)
+//             ookEnv = x;
+//         else
+//             ookEnv += OOK_ALPHA * (x - ookEnv);
+
+//         /* Threshold decision + decoder */
+//         uint8_t bit = (ookEnv > FIXED_THRESH) ? 1 : 0;
+//         Symbol_Timing_Samples(bit);
+
+//         /* Binary output: write current state every sample */
+//         OOKBuf[i] = dacBit ? 4095.0f : 0.0f;
+//     }
+// }
+
 static void OOK_Envelope(void)
 {
     for (int i = 0; i < ADC_BUFFER; i++)
     {
         float32_t x = envBuf[i];
 
+        /* OOK envelope follower */
         if (x > ookEnv)
             ookEnv = x;
         else
             ookEnv += OOK_ALPHA * (x - ookEnv);
 
-        /* Threshold decision + decoder */
-        uint8_t bit = (ookEnv > FIXED_THRESH) ? 1 : 0;
+        /* ===== DC removal ===== */
+        ookDc += OOK_DC_ALPHA * (ookEnv - ookDc);
+
+        ookAC = ookEnv - ookDc;
+
+        /* Threshold decision */
+        uint8_t bit = (ookAC > FIXED_THRESH) ? 1 : 0;
+
         Symbol_Timing_Samples(bit);
 
-        /* Binary output: write current state every sample */
-        OOKBuf[i] = dacBit ? 4095.0f : 0.0f;
+        /* DAC output */
+        OOKBuf[i] = bit ? 4095.0f : 0.0f;
     }
 }
-
 // static void OOK_Envelope(void)
 // {
 //     for (int i = 0; i < ADC_BUFFER; i++)
