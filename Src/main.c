@@ -36,9 +36,9 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define ADC_SAMPLES 300
-#define ADC_BUFFER ((ADC_SAMPLES/2)*3)
-#define DAC_BUFFER ((ADC_SAMPLES/2)*3)
+#define ADC_SAMPLES 400
+#define ADC_BUFFER ((ADC_SAMPLES))   /* triple interleaved mode, 2 samples per word */
+#define DAC_BUFFER ((ADC_SAMPLES))     /* match ADC block size */
 
 // #define ENV_ALPHA           0.01300467f   /* envelope LPF, fc=5kHz@2.4MHz  */
 #define THRESH_FACTOR       0.50f         /* threshold = 50% of peak        */
@@ -55,6 +55,8 @@
 #define LETTER_GAP          3
 #define WORD_GAP            7
 
+
+
 #define SYMBOL_MAX          8
 #define MSG_MAX             64
 #define LCD_LINE_LEN        28
@@ -64,7 +66,7 @@ static float32_t ookEnv = 0.0f;
 
 /* In your private variables section */
 static float32_t envAttack = 1.0f;    /* instant attack */
-static float32_t envDecay  = 0.00277f; /* RC release, tune to your Fs */
+static float32_t envDecay  = 0.000277f; /* RC release, tune to your Fs */
 /* IIR filter: 4 biquad sections */
 #define BPF_STAGES          11
 
@@ -111,40 +113,76 @@ volatile uint16_t ADC_OUT[ADC_BUFFER];
 uint32_t dac_buffer[DAC_BUFFER];
 static float32_t blockPeak = 0.0f;
 
+// static const float32_t bpfCoeffs[BPF_STAGES * 5] =
+// {
+//      4.40141463e-25f,  8.80282926e-25f,  4.40141463e-25f,
+//     -1.17138879f,      9.92824177e-01f,
+
+//      1.00000000f,      2.00000000f,      1.00000000f,
+//     -1.16761995f,      9.93101751e-01f,
+
+//      1.00000000f,      2.00000000f,      1.00000000f,
+//     -1.17548438f,      9.93126025e-01f,
+
+//      1.00000000f,      2.00000000f,      1.00000000f,
+//     -1.16448360f,      9.93939567e-01f,
+
+//      1.00000000f,      2.00000000f,      1.00000000f,
+//     -1.17957827f,      9.93980443e-01f,
+
+//      1.00000000f,      0.00000000f,     -1.00000000f,
+//     -1.16223786f,      9.95272941e-01f,
+
+//      1.00000000f,     -2.00000000f,      1.00000000f,
+//     -1.18334490f,      9.95317478e-01f,
+
+//      1.00000000f,     -2.00000000f,      1.00000000f,
+//     -1.16107111f,      9.96995943e-01f,
+
+//      1.00000000f,     -2.00000000f,      1.00000000f,
+//     -1.18648605f,      9.97030005e-01f,
+
+//      1.00000000f,     -2.00000000f,      1.00000000f,
+//     -1.16108471f,      9.98969335e-01f,
+
+//      1.00000000f,     -2.00000000f,      1.00000000f,
+//     -1.18875286f,      9.98982058e-01f
+// };
+
 static const float32_t bpfCoeffs[BPF_STAGES * 5] =
 {
      4.40141463e-25f,  8.80282926e-25f,  4.40141463e-25f,
-    -1.17138879f,      9.92824177e-01f,
+     1.17138879f,     -9.92824177e-01f,
 
      1.00000000f,      2.00000000f,      1.00000000f,
-    -1.16761995f,      9.93101751e-01f,
+     1.16761995f,     -9.93101751e-01f,
 
      1.00000000f,      2.00000000f,      1.00000000f,
-    -1.17548438f,      9.93126025e-01f,
+     1.17548438f,     -9.93126025e-01f,
 
      1.00000000f,      2.00000000f,      1.00000000f,
-    -1.16448360f,      9.93939567e-01f,
+     1.16448360f,     -9.93939567e-01f,
 
      1.00000000f,      2.00000000f,      1.00000000f,
-    -1.17957827f,      9.93980443e-01f,
+     1.17957827f,     -9.93980443e-01f,
 
      1.00000000f,      0.00000000f,     -1.00000000f,
-    -1.16223786f,      9.95272941e-01f,
+     1.16223786f,     -9.95272941e-01f,
 
      1.00000000f,     -2.00000000f,      1.00000000f,
-    -1.18334490f,      9.95317478e-01f,
+     1.18334490f,     -9.95317478e-01f,
 
      1.00000000f,     -2.00000000f,      1.00000000f,
-    -1.16107111f,      9.96995943e-01f,
+     1.16107111f,     -9.96995943e-01f,
 
      1.00000000f,     -2.00000000f,      1.00000000f,
-    -1.18648605f,      9.97030005e-01f,
+     1.18648605f,     -9.97030005e-01f,
 
      1.00000000f,     -2.00000000f,      1.00000000f,
-    -1.16108471f,      9.98969335e-01f,
+     1.16108471f,     -9.98969335e-01f,
 
      1.00000000f,     -2.00000000f,      1.00000000f,
-    -1.18875286f,      9.98982058e-01f
+     1.18875286f,     -9.98982058e-01f
 };
 
 // static const float32_t bpfCoeffs[BPF_STAGES * 5] =
@@ -227,6 +265,15 @@ static uint32_t sampleCounter = 0;
 static float32_t envBuf[ADC_BUFFER];
 static float32_t OOKBuf[ADC_BUFFER];
 
+/* In your private variables — replace the Symbol_Timing state */
+static uint32_t sampleHigh  = 0;   /* samples signal has been HIGH */
+static uint32_t sampleLow   = 0;   /* samples signal has been LOW  */
+static uint8_t  prevBit     = 0;   /* previous threshold state */
+
+#define SAMPLES_PER_TICK  (FS / 100)   /* samples in 10ms at 3.6 MHz */
+
+static uint8_t dacBit = 0;   /* current binary DAC output state */
+#define FIXED_THRESH   200.0f   /* tune this to your signal level */
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -257,6 +304,8 @@ static void Morse_Decode(void);
 static void Symbol_Timing(float32_t envVal);
 static void Morse_WordDone(void);
 static void OOK_Envelope(void);
+static void Symbol_Timing_Samples(uint8_t bit);
+static void LCD_UpdateMessage(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -294,20 +343,37 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_DMA_Init();
-  MX_ADC1_Init();
-  MX_ADC2_Init();
-  MX_ADC3_Init();
-  MX_DAC_Init();
+  // MX_ADC1_Init();
+  // MX_ADC2_Init();
+  // MX_ADC3_Init();
+  // MX_DAC_Init();
   MX_DMA2D_Init();
   MX_FMC_Init();
   MX_I2C3_Init();
   MX_SPI5_Init();
   MX_TIM3_Init();
-  MX_TIM6_Init();
+  // MX_TIM6_Init();
   MX_USART1_UART_Init();
-  MX_CRC_Init();
+  // MX_CRC_Init();
   MX_LTDC_Init();
+
+
   /* USER CODE BEGIN 2 */
+
+  BSP_LCD_Init();
+  BSP_LCD_LayerDefaultInit(0, LCD_FRAME_BUFFER);
+  BSP_LCD_SelectLayer(0);
+
+  BSP_LCD_Clear(LCD_COLOR_BLACK);
+  BSP_LCD_SetBackColor(LCD_COLOR_BLACK);
+  BSP_LCD_SetTextColor(LCD_COLOR_GREEN);
+
+  MX_ADC1_Init();
+  MX_ADC2_Init();
+  MX_ADC3_Init();
+  MX_CRC_Init();
+  MX_DAC_Init();
+  MX_TIM6_Init();
   // HAL_ADC_Start(&hadc1);
   HAL_ADC_Start(&hadc2);
   HAL_ADC_Start(&hadc3);
@@ -337,19 +403,23 @@ int main(void)
 
         /* Step 2: DSP chain */
         Remove_DC();
-        arm_biquad_cascade_df2T_f32(&bpfInst,inputBuf,bpfOutBuf,ADC_BUFFER);
-        // Envelope_And_Peak();
-        //  OOK_Envelope();
-
+        // arm_biquad_cascade_df2T_f32(&bpfInst,inputBuf,bpfOutBuf,ADC_BUFFER);
+        Envelope_And_Peak();
+        OOK_Envelope();
+        // Morse_Decode();
         /* Step 3: Send to DAC */
-        DAC_FillBuffer();
+        // DAC_FillBuffer();
+        LCD_UpdateMessage();
     }
+    // LCD_UpdateMessage();
+    }
+    
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
-}
+
 
 /**
   * @brief System Clock Configuration
@@ -895,7 +965,7 @@ static void MX_TIM6_Init(void)
   htim6.Instance = TIM6;
   htim6.Init.Prescaler = 0;
   htim6.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim6.Init.Period = 10-1;
+  htim6.Init.Period = 10-1;               //Update rate  of DAC limited to 1Msps
   htim6.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
   if (HAL_TIM_Base_Init(&htim6) != HAL_OK)
   {
@@ -1047,31 +1117,31 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
   ADC_Flag=1; 
 }
 
-// void Unpack_TripleADC(uint32_t *dma, uint16_t *out, uint32_t n_words)
-// {
-//     uint32_t k = 0;
-
-//     for (uint32_t i = 0; i < n_words; i ++)
-//     {
-//                                                  //|1st requet|2nd request
-//         out[k++] = (uint16_t)(dma[i] & 0xFFFF);  // ADC1      | ADC3
-//         out[k++] = (uint16_t)(dma[i] >> 16);     // ADC2      | ADC1
-
-      
-//     }
-// }
-
 void Unpack_TripleADC(uint32_t *dma, uint16_t *out, uint32_t n_words)
 {
-    // n_words must be even; produces (n_words/2)*3 samples
     uint32_t k = 0;
-    for (uint32_t i = 0; i < n_words; i += 2)
+
+    for (uint32_t i = 0; i < n_words; i ++)
     {
-        out[k++] = (uint16_t)(dma[i]   & 0xFFFF);  // ADC1
-        out[k++] = (uint16_t)(dma[i]   >> 16);     // ADC2
-        out[k++] = (uint16_t)(dma[i+1] & 0xFFFF);  // ADC3
+                                                 //|1st requet|2nd request
+        out[k++] = (uint16_t)(dma[i] & 0xFFFF);  // ADC1      | ADC3
+        out[k++] = (uint16_t)(dma[i] >> 16);     // ADC2      | ADC1
+
+      
     }
 }
+
+// void Unpack_TripleADC(uint32_t *dma, uint16_t *out, uint32_t n_words)
+// {
+//     // n_words must be even; produces (n_words/2)*3 samples
+//     uint32_t k = 0;
+//     for (uint32_t i = 0; i < n_words; i += 2)
+//     {
+//         out[k++] = (uint16_t)(dma[i]   & 0xFFFF);  // ADC1
+//         out[k++] = (uint16_t)(dma[i]   >> 16);     // ADC2
+//         out[k++] = (uint16_t)(dma[i+1] & 0xFFFF);  // ADC3
+//     }
+// }
 
 #define DC_ALPHA 0.001f
 
@@ -1080,8 +1150,8 @@ static void Remove_DC(void)
     for (int i = 0; i < ADC_BUFFER; i++)
     {
         float32_t x = (float32_t)ADC_OUT[i];
-        // dcBias = (1.0f - DC_ALPHA) * dcBias + DC_ALPHA * x;
-        inputBuf[i] = x;
+        dcBias = (1.0f - DC_ALPHA) * dcBias + DC_ALPHA * x;
+        inputBuf[i] = x-dcBias;
     }
 }
 
@@ -1090,7 +1160,7 @@ static void Envelope_And_Peak(void)
     for (int i = 0; i < ADC_BUFFER; i++)
     {
         /* Rectify */
-        float32_t rect = fabsf(bpfOutBuf[i]);
+        float32_t rect = fabsf(inputBuf[i]);
 
         /* Attack / decay envelope follower */
         if (rect > envState)
@@ -1168,6 +1238,50 @@ static void Morse_Decode(void)
     memset(symbolBuf, 0, sizeof(symbolBuf));
 }
 
+static void LCD_UpdateMessage(void)
+{
+    if (!lcdDirty) return;
+    lcdDirty = 0;
+
+    /* Clear the message area */
+    BSP_LCD_SetTextColor(LCD_COLOR_BLACK);
+    BSP_LCD_FillRect(0, 0, BSP_LCD_GetXSize(), BSP_LCD_GetYSize());
+
+    BSP_LCD_SetTextColor(LCD_COLOR_WHITE);
+    BSP_LCD_SetBackColor(LCD_COLOR_BLACK);
+    BSP_LCD_SetFont(&Font16);
+
+    /* Split msgBuf across lines (LCD is 28 chars wide per your LCD_LINE_LEN) */
+    char line[LCD_LINE_LEN + 1];
+    int  msgLen  = msgIdx;
+    int  lineNum = 0;
+    int  charPos = 0;
+
+    while (charPos < msgLen)
+    {
+        int remaining = msgLen - charPos;
+        int copyLen   = (remaining > LCD_LINE_LEN) ? LCD_LINE_LEN : remaining;
+
+        memset(line, 0, sizeof(line));
+        memcpy(line, &msgBuf[charPos], copyLen);
+
+        BSP_LCD_DisplayStringAtLine(lineNum, (uint8_t *)line);
+
+        charPos += copyLen;
+        lineNum++;
+
+        /* Stop if we run out of screen lines */
+        if (lineNum >= (BSP_LCD_GetYSize() / 16)) break;
+    }
+
+    /* If buffer full, reset for next message */
+    if (msgIdx >= MSG_MAX - 1)
+    {
+        msgIdx = 0;
+        memset(msgBuf, 0, sizeof(msgBuf));
+    }
+}
+
 static void Symbol_Timing(float32_t envVal)
 {
     static uint8_t high = 0;
@@ -1220,20 +1334,122 @@ static void Symbol_Timing(float32_t envVal)
     }
 }
 
+static void Symbol_Timing_Samples(uint8_t bit)
+{
+    if (bit == prevBit)
+    {
+        if (bit) sampleHigh++;
+        else     sampleLow++;
+        return;
+    }
+
+    /* Edge detected — update DAC output immediately */
+    dacBit = bit;   /* 1 = HIGH (4095), 0 = LOW (0) */
+
+    if (prevBit == 1)
+    {
+        uint32_t ticks = sampleHigh / SAMPLES_PER_TICK;
+
+        // if (ticks >= DOT_MIN && ticks <= DOT_MAX)
+        //     if (symbolIdx < SYMBOL_MAX) symbolBuf[symbolIdx++] = '.';
+        // else if (ticks >= DASH_MIN && ticks <= DASH_MAX)
+        //     if (symbolIdx < SYMBOL_MAX) symbolBuf[symbolIdx++] = '-';
+
+        if (ticks >= DOT_MIN && ticks <= DOT_MAX)
+        {
+            if (symbolIdx < SYMBOL_MAX) symbolBuf[symbolIdx++] = '.';
+        }
+        else if (ticks >= DASH_MIN && ticks <= DASH_MAX)
+        {
+            if (symbolIdx < SYMBOL_MAX) symbolBuf[symbolIdx++] = '-';
+        }
+
+        sampleHigh = 0;
+        sampleLow  = 1;
+    }
+    else
+    {
+        uint32_t ticks = sampleLow / SAMPLES_PER_TICK;
+
+        if (ticks >= WORD_GAP)      { Morse_Decode(); Morse_WordDone(); }
+        else if (ticks >= LETTER_GAP) { Morse_Decode(); }
+
+        
+        sampleLow  = 0;
+        sampleHigh = 1;
+    }
+
+    prevBit = bit;
+}
+
+// static void Symbol_Timing_Samples(uint8_t bit)
+// {
+//     if (bit == prevBit)
+//     {
+//         /* Accumulate in the right counter */
+//         if (bit) sampleHigh++;
+//         else     sampleLow++;
+//         return;
+//     }
+
+//     /* ===== EDGE DETECTED ===== */
+//     if (prevBit == 1)
+//     {
+//         /* HIGH -> LOW: classify the tone duration */
+//         uint32_t ticks = sampleHigh / SAMPLES_PER_TICK;
+
+//         if (ticks >= DOT_MIN && ticks <= DOT_MAX)
+//         {
+//             if (symbolIdx < SYMBOL_MAX)
+//                 symbolBuf[symbolIdx++] = '.';
+//         }
+//         else if (ticks >= DASH_MIN && ticks <= DASH_MAX)
+//         {
+//             if (symbolIdx < SYMBOL_MAX)
+//                 symbolBuf[symbolIdx++] = '-';
+//         }
+//         /* else noise/glitch — ignore */
+
+//         sampleHigh = 0;
+//         sampleLow  = 1;   /* count this first LOW sample */
+//     }
+//     else
+//     {
+//         /* LOW -> HIGH: classify the gap duration */
+//         uint32_t ticks = sampleLow / SAMPLES_PER_TICK;
+
+//         if (ticks >= WORD_GAP)
+//         {
+//             Morse_Decode();
+//             Morse_WordDone();
+//         }
+//         else if (ticks >= LETTER_GAP)
+//         {
+//             Morse_Decode();
+//         }
+//         /* else: intra-symbol gap — do nothing */
+
+//         sampleLow  = 0;
+//         sampleHigh = 1;   /* count this first HIGH sample */
+//     }
+
+//     prevBit = bit;
+// }
+
 static void DAC_FillBuffer(void)
 {
     for (int i = 0; i < DAC_BUFFER; i++)
     {
-        float32_t x = bpfOutBuf[i];   // demodulated signal
+        float32_t x =OOKBuf[i];   // demodulated signal
 
         /* Scale and bias to DAC range (12-bit) */
-        float32_t y = (x);  // adjust gain and bias as needed
+        float32_t y = (x*4096.0f)+ 2048.0f;  // adjust gain and bias as needed
 
         /* Clamp */
         // if (y > 4095.0f) y = 4095.0f;
         // if (y < 0.0f)    y = 0.0f;
 
-        dac_buffer[i] = (uint32_t)y;
+        dac_buffer[i] = (uint32_t)x;
 
         // /* Feed Morse timing at slower rate */
         // if ((sampleCounter++ % TICK_10MS) == 0)
@@ -1257,17 +1473,38 @@ static void OOK_Envelope(void)
 {
     for (int i = 0; i < ADC_BUFFER; i++)
     {
-        float32_t x = envBuf[i];   // demodulated tone
+        float32_t x = envBuf[i];
 
-        /* Peak detector with slow decay */
         if (x > ookEnv)
-            ookEnv = x;  // fast attack
+            ookEnv = x;
         else
-            ookEnv += OOK_ALPHA * (x - ookEnv); // slow decay
+            ookEnv += OOK_ALPHA * (x - ookEnv);
 
-        OOKBuf[i] = ookEnv;  // overwrite OR use separate buffer
+        /* Threshold decision + decoder */
+        uint8_t bit = (ookEnv > FIXED_THRESH) ? 1 : 0;
+        Symbol_Timing_Samples(bit);
+
+        /* Binary output: write current state every sample */
+        OOKBuf[i] = dacBit ? 4095.0f : 0.0f;
     }
 }
+
+// static void OOK_Envelope(void)
+// {
+//     for (int i = 0; i < ADC_BUFFER; i++)
+//     {
+//         float32_t x = envBuf[i];   // demodulated tone
+
+//         /* Peak detector with slow decay */
+//         if (x > ookEnv)
+//             ookEnv = x;  // fast attack
+//         else
+//             ookEnv += OOK_ALPHA * (x - ookEnv); // slow decay
+
+//         OOKBuf[i] = ookEnv;  // overwrite OR use separate buffer
+//     }
+// }
+
 /* USER CODE END 4 */
 
 /**
